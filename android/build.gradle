@@ -6,9 +6,11 @@ allprojects {
 }
 
 rootProject.buildDir = '../build'
-subprojects {
-    project.buildDir = "\( {rootProject.buildDir}/ \){project.name}"
+
+subprojects { subproject ->
+    subproject.buildDir = rootProject.buildDir.toString() + '/' + subproject.name
 }
+
 subprojects {
     project.evaluationDependsOn(':app')
 }
